@@ -210,9 +210,18 @@ install_XrayR() {
 }
 
 update_geo() {
-    echo -e "${green}开始更新 geoip.dat 和 geosite.dat${plain}"
-    wget -q -N -O /etc/XrayR/geosite.dat https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/geosite.dat
-    wget -q -N -O /etc/XrayR/geoip.dat https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/geoip.dat 
+    echo -e "${green}开始下载 geosite.dat...${plain}"
+    wget -N --progress=bar -O /etc/XrayR/geosite.dat https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/geosite.dat
+    if [[ $? -ne 0 ]]; then
+        echo -e "${red}下载 geosite.dat 失败，请检查网络或 Github 连接！${plain}"
+        exit 1
+    fi
+    echo -e "${green}开始下载 geoip.dat (大文件，请耐心等待)...${plain}"
+    wget -N --progress=bar -O /etc/XrayR/geoip.dat https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/geoip.dat 
+    if [[ $? -ne 0 ]]; then
+        echo -e "${red}下载 geoip.dat 失败，请检查网络或 Github 连接！${plain}"
+        exit 1
+    fi
     echo -e "${green}更新完成，正在重启 XrayR...${plain}"
     systemctl restart XrayR
     echo -e "${green}重启完毕${plain}"
