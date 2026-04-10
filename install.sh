@@ -210,8 +210,8 @@ install_XrayR() {
 
 update_geo() {
     echo -e "${green}开始更新 geoip.dat 和 geosite.dat${plain}"
-    wget -q -N -O /etc/XrayR/geosite.dat https://github.com/v2fly/domain-list-community/releases/latest/download/dlc.dat
-    wget -q -N -O /etc/XrayR/geoip.dat https://github.com/v2fly/geoip/releases/latest/download/geoip.dat 
+    wget -q -N -O /etc/XrayR/geosite.dat https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/geosite.dat
+    wget -q -N -O /etc/XrayR/geoip.dat https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/release/geoip.dat 
     echo -e "${green}更新完成，正在重启 XrayR...${plain}"
     systemctl restart XrayR
     echo -e "${green}重启完毕${plain}"
