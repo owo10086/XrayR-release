@@ -269,6 +269,13 @@ install_bbr() {
     #before_show_menu
 }
 
+update_geo() {
+    bash <(curl -Ls https://raw.githubusercontent.com/owo10086/XrayR-release/master/install.sh) update_geo
+    if [[ $# == 0 ]]; then
+        before_show_menu
+    fi
+}
+
 update_shell() {
     wget -O /usr/bin/XrayR -N --no-check-certificate https://raw.githubusercontent.com/owo10086/XrayR-release/master/XrayR.sh
     if [[ $? != 0 ]]; then
@@ -381,6 +388,7 @@ show_usage() {
     echo "XrayR install      - 安装 XrayR"
     echo "XrayR uninstall    - 卸载 XrayR"
     echo "XrayR version      - 查看 XrayR 版本"
+    echo "XrayR update_geo   - 只更新 geoip/geosite 路由规则"
     echo "------------------------------------------"
 }
 
@@ -406,10 +414,11 @@ show_menu() {
  ${green}11.${plain} 一键安装 bbr (最新内核)
  ${green}12.${plain} 查看 XrayR 版本 
  ${green}13.${plain} 升级维护脚本
+ ${green}14.${plain} 更新 geoip/geosite 路由规则
  "
  #后续更新可加入上方字符串中
     show_status
-    echo && read -p "请输入选择 [0-13]: " num
+    echo && read -p "请输入选择 [0-14]: " num
 
     case "${num}" in
         0) config
@@ -440,7 +449,9 @@ show_menu() {
         ;;
         13) update_shell
         ;;
-        *) echo -e "${red}请输入正确的数字 [0-12]${plain}"
+        14) check_install && update_geo
+        ;;
+        *) echo -e "${red}请输入正确的数字 [0-14]${plain}"
         ;;
     esac
 }
@@ -471,6 +482,8 @@ if [[ $# > 0 ]]; then
         "uninstall") check_install 0 && uninstall 0
         ;;
         "version") check_install 0 && show_XrayR_version 0
+        ;;
+        "update_geo") check_install 0 && update_geo 0
         ;;
         "update_shell") update_shell
         ;;

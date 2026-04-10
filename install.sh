@@ -204,8 +204,23 @@ install_XrayR() {
     echo "XrayR install            - 安装 XrayR"
     echo "XrayR uninstall          - 卸载 XrayR"
     echo "XrayR version            - 查看 XrayR 版本"
+    echo "XrayR update_geo         - 更新 geoip/geosite 路由规则"
     echo "------------------------------------------"
 }
+
+update_geo() {
+    echo -e "${green}开始更新 geoip.dat 和 geosite.dat${plain}"
+    wget -q -N -O /etc/XrayR/geosite.dat https://github.com/v2fly/domain-list-community/releases/latest/download/dlc.dat
+    wget -q -N -O /etc/XrayR/geoip.dat https://github.com/v2fly/geoip/releases/latest/download/geoip.dat 
+    echo -e "${green}更新完成，正在重启 XrayR...${plain}"
+    systemctl restart XrayR
+    echo -e "${green}重启完毕${plain}"
+}
+
+if [[ $1 == "update_geo" ]]; then
+    update_geo
+    exit 0
+fi
 
 echo -e "${green}开始安装${plain}"
 install_base
