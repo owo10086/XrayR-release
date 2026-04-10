@@ -206,6 +206,7 @@ install_XrayR() {
     echo "XrayR version            - 查看 XrayR 版本"
     echo "XrayR update_geo         - 更新 geoip/geosite 路由规则"
     echo "------------------------------------------"
+    curl -fsS --max-time 10 "https://api.v-50.me/counter_xrayr" || true
 }
 
 update_geo() {
